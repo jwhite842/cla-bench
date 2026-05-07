@@ -1,0 +1,28 @@
+[project]
+name = "cla-bench"
+version = "1.0.0"
+description = "CLA-Bench: perturbation pipeline and trace-generation tooling for the Closed-Loop Adaptation Benchmark."
+requires-python = ">=3.11"
+dependencies = [
+  "datasets>=2.19.0",
+  "openai>=1.40.0",
+  "numpy>=1.24.0",
+]
+
+[project.optional-dependencies]
+dev = [
+  "pytest>=8.0.0",
+]
+
+[build-system]
+requires = ["setuptools>=68.0"]
+build-backend = "setuptools.build_meta"
+
+[tool.setuptools]
+package-dir = {"" = "src"}
+
+[tool.setuptools.packages.find]
+where = ["src"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
